@@ -678,7 +678,7 @@
       </section>
 
       <!-- ============ DIAGNÓSTICO — FASE 1 ============ -->
-      <section aria-labelledby="fase1" id="pedir-diagnostico">
+      <section class="section" aria-labelledby="aprenda"><div class="wrap"><h2 id="aprenda">Aprenda</h2><p class="lead">Guias rápidos para começar a vender para prefeituras.</p><div class="cards"><article class="card"><h3>Como vender para a prefeitura da sua cidade</h3><p>Prefeituras compram de empresas locais por licitação — entenda o passo a passo.</p><p><a href="como-vender-para-a-prefeitura.html">Ler o guia →</a></p></article><article class="card"><h3>Pregão eletrônico: como uma empresa pequena disputa</h3><p>O pregão é 100% pela internet e cabe no bolso da empresa pequena.</p><p><a href="pregao-eletronico-empresas-pequenas.html">Ler o guia →</a></p></article></div></div></section> <section aria-labelledby="fase1" id="pedir-diagnostico">
         <p class="kicker">Fase 1 · Gratuita</p>
         <h2 id="fase1">Diagnóstico gratuito — como funciona</h2>
         <p class="section-lead">A primeira fase é simples: você informa apenas o <strong>CNPJ</strong> e o <strong>ramo de atuação</strong> da sua empresa. Com esses dois dados, a Licita+ faz a consulta nas bases públicas e devolve o diagnóstico da sua empresa — <strong>sem custo e sem compromisso</strong>.</p>
@@ -747,8 +747,8 @@
               <p><strong>Transparência:</strong> o CNPJ é um dado público — qualquer pessoa pode consultá-lo nos sites oficiais. Ele será usado <strong>somente para fazer a consulta do seu diagnóstico</strong>. Este site não guarda nenhuma informação: nada do que você preencher fica armazenado aqui; a mensagem sai direto do seu próprio e-mail.</p>
             </div>
 
-            <button class="btn btn-gold" type="submit">Enviar e abrir meu e-mail</button>
-            <p class="form-hint">O e-mail vai para <strong>licitaplus.assessoria@gmail.com</strong>, com o assunto “Diagnóstico gratuito” e os dados acima no corpo da mensagem.</p>
+            <button class="btn btn-gold" type="submit">Pedir diagnóstico no WhatsApp</button>
+            <p class="form-hint">A mensagem vai para o WhatsApp da Licita+ com os dados acima. Prefere por e-mail? Escreva para <a href="mailto:licitaplus.assessoria@gmail.com">licitaplus.assessoria@gmail.com</a>.</p>
             <p class="form-msg" id="diagMsg" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -1036,7 +1036,7 @@
     <footer>
       <div class="wrap">
         <span class="f-brand">Licita+</span> — Assessoria em Licitações para micro e pequenas empresas · Aperibé e região (RJ)
-        <p>Contato: licitaplus.assessoria@gmail.com · A Licita+ prepara e acompanha sua empresa nas licitações; a decisão de disputar e o preço ofertado são sempre seus, e o resultado de cada disputa depende de preço e concorrência — não prometemos vitória, prometemos sua empresa sempre apta e bem informada.</p>
+        <p>Contato: WhatsApp: (22) 98160-5451 · licitaplus.assessoria@gmail.com · A Licita+ prepara e acompanha sua empresa nas licitações; a decisão de disputar e o preço ofertado são sempre seus, e o resultado de cada disputa depende de preço e concorrência — não prometemos vitória, prometemos sua empresa sempre apta e bem informada.</p>
       </div>
     </footer>
 
@@ -1113,10 +1113,10 @@
               'Telefone/WhatsApp: ' + telefone
             ].join('\n');
             diagMsg.textContent = 'Abrindo seu aplicativo de e-mail com a mensagem pronta — é só enviar.';
-            var mailLink = document.createElement('a');
-            mailLink.href = 'mailto:licitaplus.assessoria@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+            var waLink = document.createElement('a');
+            waLink.href = 'https://wa.me/5522981605451?text=' + encodeURIComponent(msg); waLink.target = '_blank'; waLink.rel = 'noopener';
             document.body.appendChild(mailLink);
-            mailLink.click();
+            waLink.click();
             document.body.removeChild(mailLink);
           });
         }
