@@ -1,0 +1,21 @@
+name: Restaurar index.html
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restaurar index.html do commit 87eeffe
+        run: |
+          git config user.name "licitaplus"
+          git config user.email "licitaplus@users.noreply.github.com"
+          git checkout 87eeffe -- index.html
+          git status --short
+          git commit -m "Restore index.html from 87eeffe (full Licita+ site)" || echo "nothing to commit"
+          git push
