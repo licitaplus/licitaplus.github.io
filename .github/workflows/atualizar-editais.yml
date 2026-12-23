@@ -14,6 +14,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 .github/scripts/atualizar_editais.py editais.json
+      - name: Conferir tudo de novo (se achar erro, para aqui e nada é publicado)
+        run: python3 .github/scripts/verificar_site.py .
       - name: Gravar e publicar
         env:
           GH_TOKEN: ${{ github.token }}
