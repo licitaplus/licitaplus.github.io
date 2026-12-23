@@ -240,13 +240,13 @@ html{scroll-behavior:smooth}
 .pick button:hover{background:var(--sky2)}.pick button[aria-pressed=true]{background:var(--navy);color:#fff}
 .troca li{animation:entra .45s ease both}.troca li:nth-child(2){animation-delay:.08s}.troca li:nth-child(3){animation-delay:.16s}
 @keyframes entra{from{opacity:0;transform:translateX(18px)}}
-@media(min-width:861px){.say{padding-block:36px}.say h1{font-size:clamp(2.1rem,3.4vw,3.1rem)}.say>p{margin:14px 0 20px}.say .pick{margin-bottom:20px}}
+@media(min-width:861px){.pick div{min-height:208px;align-content:flex-start}.say{padding-block:36px}.say h1{font-size:clamp(2.1rem,3.4vw,3.1rem)}.say>p{margin:14px 0 20px}.say .pick{margin-bottom:20px}}
 @media(max-width:860px){
  .say{padding-top:24px}.ramos .say{padding-bottom:0}.say>p{margin:12px 0 18px}
  .say .pick{background:var(--sky);margin:0 calc(-1*max(5vw,18px));padding:18px max(5vw,18px) 20px;position:relative}
  .pick h2,.pick>p{padding-right:118px}.pick>p{min-height:50px}
  .pick img{display:block;position:absolute;right:10px;top:-14px;width:112px;height:116px;object-fit:cover;object-position:50% 0;animation:none}
- .pick div{position:relative;min-height:154px;align-content:flex-start}
+ .pick div{position:relative;min-height:316px;align-content:flex-start}
  .ramos .say>.go,.ramos .pic .crop,.ramos .pic::after{display:none}.ramos .pic{background:none}
  .ramos .next{border-top:0;padding-top:22px}
 }
@@ -410,22 +410,25 @@ const hora = d => d.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo',
 const diaN = d => Date.parse(d.toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' })) / 864e5;
 const falta = f => { const n = diaN(f) - diaN(new Date(Date.now())); return { perto: n <= 3, txt: n < 1 ? 'termina hoje' : n === 1 ? 'termina amanhã' : `faltam ${n} dias` }; };
 const cap = t => t[0].toUpperCase() + t.slice(1);
-const RAMOS = ['Alimentação', 'Construção e elétrica', 'Papelaria e informática', 'Limpeza, gás e casa', 'Veículos e pneus', 'Saúde', 'Equipamentos e eletrônicos', 'Serviços e locações', 'Outros ramos'];
+const RAMOS = ['Alimentação', 'Construção e elétrica', 'Papelaria e informática', 'Limpeza, gás e casa', 'Veículos e pneus', 'Medicamentos e farmácia', 'Saúde', 'Equipamentos e eletrônicos', 'Serviços e locações', 'Outros ramos'];
+/* Ramos que aparecem no topo mesmo sem edital aberto */
+const SEMPRE = ['Papelaria e informática', 'Medicamentos e farmácia'];
 const ramoDe = e => RAMOS.includes(e.area) ? e.area : 'Outros ramos';
 /* Novo: publicado pelo órgão há no máximo 7 dias */
 const novo = e => e.publicado && diaN(new Date(Date.now())) - Date.parse(e.publicado) / 864e5 <= 7;
 const datas = t => t.split('-').reverse().join('/');
-let ramo = '', recTudo = false;
+let ramo = '', semEdital = '', recTudo = false; /* semEdital: ramo escolhido no topo que não tem edital aberto */
 $('recMais').addEventListener('click', () => { recTudo = true; [...$('recLista').children].forEach(l => l.hidden = false); $('recMais').hidden = true; const l = $('recLista').children[4]; l.tabIndex = -1; l.focus({ preventScroll: true }); });
 const showEds = dados => {
   const vivos = dados.editais.filter(e => Date.parse(e.ate) > Date.now());
   const conta = r => vivos.filter(e => ramoDe(e) === r).length;
-  if (ramo && !conta(ramo)) ramo = '';
+  if (ramo && !conta(ramo)) { semEdital = SEMPRE.includes(ramo) ? ramo : ''; ramo = ''; }
+  if (semEdital && conta(semEdital)) { ramo = semEdital; semEdital = ''; }
   const botoes = [['', `Todos (${vivos.length})`], ...RAMOS.filter(conta).map(r => [r, `${r} (${conta(r)})`])];
   const chave = JSON.stringify(botoes);
   if ($('areasB').dataset.k !== chave) {
     $('areasB').dataset.k = chave;
-    $('areasB').replaceChildren(...botoes.map(([r, t]) => { const b = el('button', t); b.type = 'button'; b.dataset.r = r; b.addEventListener('click', () => { ramo = r; showEds(dados); }); return b; }));
+    $('areasB').replaceChildren(...botoes.map(([r, t]) => { const b = el('button', t); b.type = 'button'; b.dataset.r = r; b.addEventListener('click', () => { ramo = r; semEdital = ''; showEds(dados); }); return b; }));
   }
   [...$('areasB').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.r === ramo));
   const linha = e => {
@@ -459,15 +462,22 @@ const showEds = dados => {
   $('rec').hidden = !fora.length;
   $('recMais').hidden = recTudo || fora.length < 5; $('recMais').textContent = `Ver todas as ${fora.length}`;
   /* Topo: botões de ramo e cartão com os prazos do ramo escolhido */
-  const opc = (t, r) => { const b = el('button', t); b.type = 'button'; b.setAttribute('aria-pressed', r === ramo); b.addEventListener('click', () => { ramo = ramo === r ? '' : r; showEds(dados); [...$('pickB').children].find(x => x.dataset.r === r).focus({ preventScroll: true }); const c = $('prox'); c.classList.remove('troca'); void c.offsetWidth; c.classList.add('troca'); if (c.getBoundingClientRect().top > innerHeight - 260) c.scrollIntoView({ block: 'center' }); }); b.dataset.r = r; return b; };
+  const opc = (t, r) => { const b = el('button', t); b.type = 'button'; b.setAttribute('aria-pressed', r === (ramo || semEdital)); b.addEventListener('click', () => { const solta = (ramo || semEdital) === r; ramo = semEdital = ''; if (!solta) { if (conta(r)) ramo = r; else semEdital = r; } showEds(dados); [...$('pickB').children].find(x => x.dataset.r === r).focus({ preventScroll: true }); const c = $('prox'); c.classList.remove('troca'); void c.offsetWidth; c.classList.add('troca'); if (c.getBoundingClientRect().top > innerHeight - 260) c.scrollIntoView({ block: 'center' }); }); b.dataset.r = r; return b; };
   const outro = el('a', 'Meu ramo não está aqui'); outro.target = '_blank'; outro.rel = 'noopener';
   outro.href = 'https://wa.me/5522981605451?text=' + encodeURIComponent('Olá! Vim pelo site da Licita+ e não achei edital aberto do meu ramo. A minha empresa vende: ');
-  const chaveT = chave + ramo;
-  if ($('pickB').dataset.k !== chaveT) { $('pickB').dataset.k = chaveT; $('pickB').replaceChildren(...RAMOS.filter(r => r !== 'Outros ramos' && conta(r)).map(r => opc(r, r)), outro); }
+  const chaveT = chave + ramo + semEdital;
+  if ($('pickB').dataset.k !== chaveT) { $('pickB').dataset.k = chaveT; $('pickB').replaceChildren(...RAMOS.filter(r => r !== 'Outros ramos' && (conta(r) || SEMPRE.includes(r))).map(r => opc(r, r)), outro); }
   const n = vistos.length;
   $('proxT').textContent = ramo ? `${ramo}: ${n} ${n === 1 ? 'edital aberto' : 'editais abertos'}` : 'Próximos prazos na região';
   $('proxVer').textContent = ramo ? (n === 1 ? 'Ver edital e pedir ajuda' : 'Ver editais e pedir ajuda') : 'Ver todos os editais';
   $('proxLista').replaceChildren(...vistos.slice().sort((a, b) => Date.parse(a.ate) - Date.parse(b.ate)).slice(0, 3).map(e => { const l = el('li'); const f = new Date(e.ate), q = falta(f); l.append(el('b', e.titulo), `${e.cidade}, `, el('span', q.txt, q.perto ? 'ja' : ''), ` (${dia(f)})`); return l; }));
+  const ver = $('proxVer');
+  if (semEdital) {
+    $('proxT').textContent = `${semEdital}: nenhum edital aberto agora`;
+    $('proxLista').replaceChildren(el('li', 'Hoje não há edital deste ramo na nossa lista da região. Conte no WhatsApp o que a sua empresa vende.'));
+    ver.textContent = 'Falar no WhatsApp'; ver.target = '_blank'; ver.rel = 'noopener';
+    ver.href = 'https://wa.me/5522981605451?text=' + encodeURIComponent(`Olá! Vim pelo site da Licita+. O ramo da minha empresa é ${semEdital} e não há edital aberto agora. A minha empresa vende: `);
+  } else { ver.href = '#editais'; ver.removeAttribute('target'); ver.removeAttribute('rel'); }
   topo(vivos.length > 0);
   const tem = vivos.length > 0;
   $('areas').hidden = $('eds').hidden = $('prox').hidden = $('edsNota').hidden = !tem; $('edsVazio').hidden = tem;

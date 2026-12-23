@@ -31,6 +31,7 @@ AREAS = [
     ("Construção e elétrica", r"\bobras?\b|construcao|reforma|ampliacao|engenharia|paviment|calcamento|drenagem|material eletrico|materiais eletricos|"
                               r"iluminacao|luminaria|concreto|\baco\b|\bcimento\b|tintas?\b|cobertura tensionada|hidraulic|ferragens"),
     ("Alimentação", r"cestas? basicas?|aliment|refeic|merenda|carnes?\b|\bpao\b|paes\b|panificad|\bcafe\b|leite|hortifruti|bebidas|lanches|agua mineral"),
+    ("Medicamentos e farmácia", r"medicament|farmaceutic|\bremedios?\b|\binsulinas?\b|farmacia basica|drogaria|produtos? de farmacia"),
     ("Saúde", r"medic[ao]|hospitalar|odontolog|laborator|fraldas?|farmac|ambulancia|curativo|protese|\bexames?\b|fisioterap"),
     ("Veículos e pneus", r"veiculos?|pneus?|\bvans?\b|onibus|caminh|combustive|gasolina|diesel|lubrificante|automotiv|retroescavadeira|\btrator"),
     ("Papelaria e informática", r"expediente|papelaria|grafic|informatica|computador|notebook|tablets?|impressora|toner|didatic|escolar|software"),
