@@ -115,6 +115,16 @@ h3{font:750 1.12rem/1.3 Archivo,sans-serif}
 .ed .v{font:750 1.05rem/1.25 Archivo,sans-serif;font-variant-numeric:tabular-nums}
 .ed .acts{display:grid;justify-items:center}.ed .acts .btn{width:100%;min-height:46px;padding:9px 12px;font-size:1rem}
 .ed .link{color:var(--blue)}
+.areas{margin-top:24px}.areas p{font-weight:700;margin-bottom:10px}
+.areas div{display:flex;flex-wrap:wrap;gap:8px}
+.areas button{font:700 1rem/1.2 "Public Sans",sans-serif;color:var(--ink);background:#fff;border:2px solid var(--navy);border-radius:6px;min-height:46px;padding:8px 14px;cursor:pointer}
+.areas button:hover{background:var(--sky2)}.areas button[aria-pressed=true]{background:var(--navy);color:#fff}
+.eds .g{font-size:1.25rem;padding:22px 0 4px}.eds .g+.ed{padding-top:12px}
+.novo{display:inline-block;background:var(--ok);color:#fff;border-radius:4px;padding:2px 9px;margin-bottom:6px;font:700 .85rem/1.4 "Public Sans",sans-serif}
+.sem{background:var(--sky2);padding:16px 18px;margin-bottom:18px}
+.sub{font-size:1.35rem;margin-top:34px}
+.rec{margin-top:12px;border-top:2px solid #9aa5b4;color:#43546b}
+.rec li{padding:14px 0;border-bottom:1px solid var(--line)}.rec h4{margin:0;font:750 1.05rem/1.3 Archivo,sans-serif}.rec p{font-size:.95rem}.rec a{color:var(--blue);font-weight:600}
 [hidden]{display:none!important}
 
 /* diagnóstico */
@@ -251,17 +261,21 @@ html{scroll-behavior:smooth}
 <section class="band method dark emissao" id="emissao-assistida" aria-labelledby="h-emissao"> <div class="in"> <p class="fine">Emissão Assistida</p> <h2 id="h-emissao">Sem tempo para burocracia? A gente emite as certidões públicas por você.</h2> <p class="lead">A maioria das certidões que a licitação exige é pública e gratuita — e você não precisa perder o seu dia com isso. Na preparação com a Licita+, nós emitimos e organizamos as certidões públicas da sua empresa, controlamos os prazos de validade e te avisamos antes de qualquer certidão vencer. O que exigir o seu login, você faz com a nossa orientação. A sua senha continua só sua: nunca pedimos senha nem login.</p> <ul> <li>Certidões públicas emitidas e organizadas por nós</li> <li>Controle de validade com aviso antes do vencimento</li> <li>Sem senha, sem login: sua conta continua só sua</li> <li>O que exigir o seu login, você faz com a nossa orientação, em horário agendado</li> </ul> </div> </section> <section class="band" id="editais" aria-labelledby="h-open"><div class="in">
  <h2 id="h-open">Editais abertos na região</h2>
  <p class="lead">Licitações das prefeituras de Aperibé, Pádua, Miracema, Itaocara, Cambuci e São José de Ubá com prazo para enviar proposta. Gostou de um? Toque em “Quero disputar este” e o WhatsApp abre com o nome do edital.</p>
+ <div class="areas" id="areas" hidden><p id="areasT">Escolha o ramo da sua empresa:</p><div role="group" aria-labelledby="areasT" id="areasB"></div></div>
  <div class="eds" id="eds" hidden></div>
+ <p class="sem" id="edsSem" hidden></p>
  <p id="edsVazio" style="margin-top:24px">A lista não está disponível agora ou não há edital aberto. Conte o seu ramo e a gente procura para você.</p>
  <p class="fine" id="edsNota" hidden></p>
  <p style="margin-top:20px"><a class="btn" href="#pedir-diagnostico">Quero saber dos editais do meu ramo</a></p>
 </div></section>
 
 <section class="band passou" id="compras" aria-labelledby="h-compras"><div class="in">
- <h2 id="h-compras">Oportunidades de 2026 que já passaram</h2>
- <p class="lead"><strong>Nenhuma destas licitações está aberta.</strong> São oportunidades que a sua empresa pode estar deixando de participar. Escolha o seu ramo e veja o que os municípios daqui já licitaram, e por quanto.</p>
+ <h2 id="h-compras">Oportunidades que já passaram</h2>
+ <p class="lead"><strong>Nenhuma destas licitações está aberta.</strong> Elas ficam aqui para você saber o que aconteceu e ver o que os municípios daqui costumam comprar.</p>
  <p><a class="link" href="#editais">Ver só as que ainda estão abertas</a></p>
- <div class="shop"><div class="tabs" role="group" aria-label="Escolha o ramo"><button type="button" data-g="Alimentação" aria-pressed="false">Alimentação</button><button type="button" data-g="Construção e elétrica" aria-pressed="false">Construção e elétrica</button><button type="button" data-g="Papelaria e informática" aria-pressed="false">Papelaria e informática</button><button type="button" data-g="Limpeza, gás e casa" aria-pressed="false">Limpeza, gás e casa</button><button type="button" data-g="Veículos e pneus" aria-pressed="false">Veículos e pneus</button><button type="button" data-g="Saúde" aria-pressed="false">Saúde</button></div><div class="buys" id="buys"><article class="buy" data-g="Alimentação"><div><span class="fim">Encerrada</span><h3>Carnes, frios e embutidos</h3></div><span class="v">R$&nbsp;900.970,17<small>valor final</small></span><p>Santo Antônio de Pádua. Prazo encerrado em 11/08/2026, registro de preços. <a href="https://pncp.gov.br/app/editais/04249257000132/2026/4" target="_blank" rel="noopener" aria-label="Ver na fonte oficial: Carnes, frios e embutidos, Santo Antônio de Pádua">Ver na fonte oficial</a></p></article>
+ <div id="rec" hidden><h3 class="sub">Encerradas ou suspensas nos últimos 15 dias</h3><ul class="rec" id="recLista"></ul><button type="button" class="link" id="recMais" hidden></button></div>
+ <h3 class="sub">O que já foi licitado em 2026, por ramo e valor</h3>
+ <div class="shop"><div class="tabs" role="group" aria-label="Escolha o ramo"><button type="button" data-g="Alimentação" aria-pressed="false">Alimentação</button><button type="button" data-g="Construção e elétrica" aria-pressed="false">Construção e elétrica</button><button type="button" data-g="Papelaria e informática" aria-pressed="false">Papelaria e informática</button><button type="button" data-g="Limpeza, gás e casa" aria-pressed="false">Limpeza, gás e casa</button><button type="button" data-g="Veículos e pneus" aria-pressed="false">Veículos e pneus</button><button type="button" data-g="Saúde" aria-pressed="false">Saúde</button><button type="button" data-g="Equipamentos e eletrônicos" aria-pressed="false">Equipamentos e eletrônicos</button></div><div class="buys" id="buys"><article class="buy" data-g="Alimentação"><div><span class="fim">Encerrada</span><h3>Carnes, frios e embutidos</h3></div><span class="v">R$&nbsp;900.970,17<small>valor final</small></span><p>Santo Antônio de Pádua. Prazo encerrado em 11/08/2026, registro de preços. <a href="https://pncp.gov.br/app/editais/04249257000132/2026/4" target="_blank" rel="noopener" aria-label="Ver na fonte oficial: Carnes, frios e embutidos, Santo Antônio de Pádua">Ver na fonte oficial</a></p></article>
 <article class="buy" data-g="Alimentação"><div><span class="fim">Encerrada</span><h3>Panificados e alimentos de consumo imediato</h3></div><span class="v">R$&nbsp;481.700,50<small>valor final</small></span><p>Miracema. Prazo encerrado em 16/11/2026, registro de preços. <a href="https://pncp.gov.br/app/editais/29114121000146/2026/53" target="_blank" rel="noopener" aria-label="Ver na fonte oficial: Panificados e alimentos de consumo imediato, Miracema">Ver na fonte oficial</a></p></article>
 <article class="buy" data-g="Alimentação"><div><span class="fim">Encerrada</span><h3>Pão, leite, bolo, manteiga e rosquinha para as escolas</h3></div><span class="v">R$&nbsp;479.348,40<small>valor final</small></span><p>Aperibé. Disputa realizada em 01/06/2026. <a href="https://aperibe.rj.gov.br/licitacao/abrir/468" target="_blank" rel="noopener" aria-label="Ver na fonte oficial: Pão, leite, bolo, manteiga e rosquinha para as escolas, Aperibé">Ver na fonte oficial</a></p></article>
 <article class="buy" data-g="Alimentação"><div><span class="fim">Encerrada</span><h3>Café e açúcar</h3></div><span class="v">R$&nbsp;49.512,00<small>valor final</small></span><p>Miracema. Prazo encerrado em 20/07/2026, registro de preços. <a href="https://pncp.gov.br/app/editais/29114121000146/2026/33" target="_blank" rel="noopener" aria-label="Ver na fonte oficial: Café e açúcar, Miracema">Ver na fonte oficial</a></p></article>
@@ -273,7 +287,7 @@ html{scroll-behavior:smooth}
 <article class="buy" data-g="Papelaria e informática"><div><span class="fim">Encerrada</span><h3>Equipamentos e suprimentos de informática para a Câmara</h3></div><span class="v">R$&nbsp;110.957,91<small>valor final</small></span><p>Itaocara. Prazo encerrado em 10/08/2026. <a href="https://pncp.gov.br/app/editais/31502776000133/2026/8" target="_blank" rel="noopener" aria-label="Ver na fonte oficial: Equipamentos e suprimentos de informática para a Câmara, Itaocara">Ver na fonte oficial</a></p></article>
 <article class="buy" data-g="Papelaria e informática"><div><span class="fim">Encerrada</span><h3>Material de expediente para a Saúde</h3></div><span class="v">R$&nbsp;70.793,57<small>valor final</small></span><p>Aperibé. Disputa realizada em 05/11/2026. <a href="https://aperibe.rj.gov.br/licitacao/abrir/486" target="_blank" rel="noopener" aria-label="Ver na fonte oficial: Material de expediente para a Saúde, Aperibé">Ver na fonte oficial</a></p></article>
 <article class="buy" data-g="Papelaria e informática"><div><span class="fim">Encerrada</span><h3>Serviços gráficos para a Saúde</h3></div><span class="v">R$&nbsp;39.287,61<small>valor final</small></span><p>Aperibé. Disputa realizada em 07/07/2026. <a href="https://aperibe.rj.gov.br/licitacao/abrir/474" target="_blank" rel="noopener" aria-label="Ver na fonte oficial: Serviços gráficos para a Saúde, Aperibé">Ver na fonte oficial</a></p></article>
-<article class="buy" data-g="Limpeza, gás e casa"><div><span class="fim">Encerrada</span><h3>Eletroeletrônicos e eletrodomésticos</h3></div><span class="v">R$&nbsp;509.087,18<small>valor final</small></span><p>Itaocara. Prazo encerrado em 10/02/2026, registro de preços. <a href="https://pncp.gov.br/app/editais/28615557000156/2026/2" target="_blank" rel="noopener" aria-label="Ver na fonte oficial: Eletroeletrônicos e eletrodomésticos, Itaocara">Ver na fonte oficial</a></p></article>
+<article class="buy" data-g="Equipamentos e eletrônicos"><div><span class="fim">Encerrada</span><h3>Eletroeletrônicos e eletrodomésticos</h3></div><span class="v">R$&nbsp;509.087,18<small>valor final</small></span><p>Itaocara. Prazo encerrado em 10/02/2026, registro de preços. <a href="https://pncp.gov.br/app/editais/28615557000156/2026/2" target="_blank" rel="noopener" aria-label="Ver na fonte oficial: Eletroeletrônicos e eletrodomésticos, Itaocara">Ver na fonte oficial</a></p></article>
 <article class="buy" data-g="Limpeza, gás e casa"><div><span class="fim">Encerrada</span><h3>Copa, cozinha, descartáveis, cama, mesa e banho</h3></div><span class="v">R$&nbsp;155.626,63<small>valor final</small></span><p>Santo Antônio de Pádua. Prazo encerrado em 14/05/2026, registro de preços. <a href="https://pncp.gov.br/app/editais/29114139000148/2026/7" target="_blank" rel="noopener" aria-label="Ver na fonte oficial: Copa, cozinha, descartáveis, cama, mesa e banho, Santo Antônio de Pádua">Ver na fonte oficial</a></p></article>
 <article class="buy" data-g="Limpeza, gás e casa"><div><span class="fim">Encerrada</span><h3>Uniformes e equipamentos de proteção individual</h3></div><span class="v">R$&nbsp;102.292,32<small>valor final</small></span><p>Santo Antônio de Pádua. Prazo encerrado em 17/07/2026, registro de preços. <a href="https://pncp.gov.br/app/editais/04249257000132/2026/3" target="_blank" rel="noopener" aria-label="Ver na fonte oficial: Uniformes e equipamentos de proteção individual, Santo Antônio de Pádua">Ver na fonte oficial</a></p></article>
 <article class="buy" data-g="Limpeza, gás e casa"><div><span class="fim">Encerrada</span><h3>Gás de cozinha para a Saúde</h3></div><span class="v">R$&nbsp;97.743,50<small>valor final</small></span><p>Itaocara. Prazo encerrado em 15/06/2026, registro de preços. <a href="https://pncp.gov.br/app/editais/14999490000196/2026/44" target="_blank" rel="noopener" aria-label="Ver na fonte oficial: Gás de cozinha para a Saúde, Itaocara">Ver na fonte oficial</a></p></article>
@@ -363,7 +377,8 @@ const pick = g => { tabs.forEach(t => t.setAttribute('aria-pressed', t.dataset.g
 tabs.forEach(t => t.addEventListener('click', () => pick(t.dataset.g)));
 pick(tabs[0].dataset.g);
 
-/* Editais: vêm de editais.json, atualizado toda semana. Cada um some da lista quando o prazo acaba */
+/* Editais: vêm de editais.json, atualizado todos os dias. Cada um fica na lista até o prazo acabar;
+   depois passa sozinho para "Encerradas ou suspensas nos últimos 15 dias" */
 const el = (tag, txt, cls) => { const n = document.createElement(tag); if (txt) n.textContent = txt; if (cls) n.className = cls; return n; };
 const dia = d => d.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
 const hora = d => d.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' }).replace(':', 'h').replace(/h00$/, 'h').replace(/^0/, '');
@@ -371,23 +386,58 @@ const hora = d => d.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo',
 const diaN = d => Date.parse(d.toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' })) / 864e5;
 const falta = f => { const n = diaN(f) - diaN(new Date(Date.now())); return { perto: n <= 3, txt: n < 1 ? 'termina hoje' : n === 1 ? 'termina amanhã' : `faltam ${n} dias` }; };
 const cap = t => t[0].toUpperCase() + t.slice(1);
+const RAMOS = ['Alimentação', 'Construção e elétrica', 'Papelaria e informática', 'Limpeza, gás e casa', 'Veículos e pneus', 'Saúde', 'Equipamentos e eletrônicos', 'Serviços e locações', 'Outros ramos'];
+const ramoDe = e => RAMOS.includes(e.area) ? e.area : 'Outros ramos';
+/* Novo: publicado pelo órgão há no máximo 7 dias */
+const novo = e => e.publicado && diaN(new Date(Date.now())) - Date.parse(e.publicado) / 864e5 <= 7;
+const datas = t => t.split('-').reverse().join('/');
+let ramo = '', recTudo = false;
+$('recMais').addEventListener('click', () => { recTudo = true; [...$('recLista').children].forEach(l => l.hidden = false); $('recMais').hidden = true; const l = $('recLista').children[4]; l.tabIndex = -1; l.focus({ preventScroll: true }); });
 const showEds = dados => {
   const vivos = dados.editais.filter(e => Date.parse(e.ate) > Date.now());
-  $('eds').replaceChildren(...vivos.map(e => {
+  const conta = r => vivos.filter(e => ramoDe(e) === r).length;
+  if (ramo && !conta(ramo)) ramo = '';
+  const botoes = [['', `Todos (${vivos.length})`], ...RAMOS.filter(conta).map(r => [r, `${r} (${conta(r)})`])];
+  const chave = JSON.stringify(botoes);
+  if ($('areasB').dataset.k !== chave) {
+    $('areasB').dataset.k = chave;
+    $('areasB').replaceChildren(...botoes.map(([r, t]) => { const b = el('button', t); b.type = 'button'; b.dataset.r = r; b.addEventListener('click', () => { ramo = r; showEds(dados); }); return b; }));
+  }
+  [...$('areasB').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.r === ramo));
+  const linha = e => {
     const f = new Date(e.ate), r = el('article', '', 'ed'), q = falta(f), quando = el('div', cap(q.txt), q.perto ? 'd ja' : 'd'), meio = el('div'), v = el('div', e.valor ? e.valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : 'Não informado', 'v'), acts = el('div', '', 'acts'), quero = el('a', 'Quero disputar este', 'btn'), a = el('a', 'Ver edital', 'link');
     quando.append(el('span', `até ${dia(f)}, às ${hora(f)}`));
+    if (novo(e)) meio.append(el('span', 'Novo', 'novo'));
     meio.append(el('h3', e.titulo), el('p', `${e.cidade}${e.saude ? ', Saúde' : ''}. ${e.modalidade} ${e.numero}`, 'fine'));
+    if (novo(e)) meio.append(el('p', `Publicado em ${datas(e.publicado)}`, 'fine'));
     v.append(el('span', 'valor estimado'));
     if (/^https:\/\/pncp\.gov\.br\//.test(e.link)) a.href = e.link;
     a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'Ver edital: ' + e.titulo + ', ' + e.cidade);
     quero.href = 'https://wa.me/5522981605451?text=' + encodeURIComponent(`Olá! Quero disputar este edital que vi no site da Licita+:\n\n${e.titulo}\n${e.cidade}${e.saude ? ', Saúde' : ''}. ${e.modalidade} ${e.numero}\nPrazo: ${dia(f)}, às ${hora(f)}${a.href ? '\n' + a.href : ''}\n\nVocês podem me ajudar?`);
     quero.target = '_blank'; quero.rel = 'noopener'; quero.setAttribute('aria-label', 'Quero disputar este, pelo WhatsApp: ' + e.titulo + ', ' + e.cidade);
     acts.append(quero, a); r.append(quando, meio, v, acts); return r;
+  };
+  const vistos = vivos.filter(e => !ramo || ramoDe(e) === ramo), novos = vistos.filter(novo), demais = vistos.filter(e => !novo(e));
+  const grupo = (t, l) => l.length ? [el('h3', t, 'g'), ...l.map(linha)] : [];
+  $('eds').replaceChildren(...(ramo ? [...novos, ...demais].map(linha) : novos.length ? [...grupo('Novos nos últimos 7 dias', novos), ...grupo('Continuam abertos', demais)] : demais.map(linha)));
+  const vazios = RAMOS.slice(0, -1).filter(r => !conta(r));
+  $('edsSem').textContent = `Sem edital aberto agora em: ${vazios.join('; ')}. Se o seu ramo é um destes, fale com a gente.`;
+  $('edsSem').hidden = !vivos.length || !vazios.length || !!ramo;
+  /* Encerradas há pouco: as que vieram marcadas e as que venceram depois da última consulta */
+  const fora = [...dados.editais.filter(e => Date.parse(e.ate) <= Date.now()).map(e => ({ ...e, situacao: 'Encerrada', fim: e.ate })), ...(dados.encerrados || [])]
+    .filter(e => Date.now() - Date.parse(e.fim) <= 15 * 864e5).sort((a, b) => Date.parse(b.fim) - Date.parse(a.fim));
+  $('recLista').replaceChildren(...fora.map((e, i) => {
+    const l = el('li'), f = new Date(e.ate), p = el('p'), a = el('a', 'Ver na fonte oficial');
+    p.append(`${e.cidade}${e.saude ? ', Saúde' : ''}. ${e.modalidade} ${e.numero}. ` + (e.situacao === 'Encerrada' ? `Prazo encerrado em ${dia(f)}, às ${hora(f)}. ` : `${e.situacao} pelo órgão: não recebe ${e.situacao === 'Suspensa' ? 'proposta agora' : 'mais proposta'}. O prazo era ${dia(f)}. `));
+    if (/^https:\/\/pncp\.gov\.br\//.test(e.link)) { a.href = e.link; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', `Ver na fonte oficial: ${e.titulo}, ${e.cidade}`); p.append(a); }
+    l.hidden = !recTudo && i > 3; l.append(el('span', e.situacao, 'fim'), el('h4', e.titulo), p); return l;
   }));
+  $('rec').hidden = !fora.length;
+  $('recMais').hidden = recTudo || fora.length < 5; $('recMais').textContent = `Ver todas as ${fora.length}`;
   $('proxLista').replaceChildren(...vivos.slice(0, 3).map(e => { const l = el('li'); const f = new Date(e.ate), q = falta(f); l.append(el('b', e.titulo), `${e.cidade}, `, el('span', q.txt, q.perto ? 'ja' : ''), ` (${dia(f)})`); return l; }));
   const tem = vivos.length > 0;
-  $('eds').hidden = $('prox').hidden = $('edsNota').hidden = !tem; $('edsVazio').hidden = tem;
-  $('edsNota').textContent = `Fonte: Portal Nacional de Contratações Públicas (PNCP), consulta de ${dia(new Date(dados.consultado))}. A lista é renovada toda semana. Datas e regras podem mudar: confira o edital e os avisos do órgão antes de disputar.`;
+  $('areas').hidden = $('eds').hidden = $('prox').hidden = $('edsNota').hidden = !tem; $('edsVazio').hidden = tem;
+  $('edsNota').textContent = `Fonte: Portal Nacional de Contratações Públicas (PNCP), consulta de ${dia(new Date(dados.consultado))}. A lista é renovada todos os dias. Datas e regras podem mudar: confira o edital e os avisos do órgão antes de disputar.`;
 };
 fetch('editais.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { showEds(d); setInterval(() => showEds(d), 60000); }).catch(() => {});
 
@@ -455,7 +505,7 @@ $('diagForm').addEventListener('submit', e => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var alvos = document.querySelectorAll('main section .in > *, .hero .say > *');
   alvos.forEach(function(n, i){ n.classList.add('rv'); n.style.transitionDelay = (i % 4) * 70 + 'ms'; });
-  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } }); }, { threshold: .12 });
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -60px 0px' });
   alvos.forEach(function(n){ io.observe(n); });
   var contou = false;
   function contar(){

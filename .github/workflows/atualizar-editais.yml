@@ -1,7 +1,7 @@
 name: Atualizar editais da região
 on:
   schedule:
-    - cron: "17 9 * * 1" # toda segunda, 6h17 em Brasília
+    - cron: "17 9 * * *" # todos os dias, 6h17 em Brasília
   workflow_dispatch:
 permissions:
   contents: write

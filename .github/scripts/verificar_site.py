@@ -2,37 +2,22 @@
 
 1. Abertas (editais.json): prazo no futuro, cidade atendida, sem órgão proibido, sem repetição. Cada edital é conferido
    outra vez na ficha oficial do PNCP: mesmo prazo, ainda aberto e de órgão municipal.
+   Encerradas há pouco (editais.json): prazo vencido ou situação suspensa, revogada ou anulada, também conferidas na ficha.
 2. Encerradas (index.html): todas com a etiqueta "Encerrada" e com data que já passou.
 3. Páginas: nenhum link interno para arquivo que não existe.
 """
-import json, re, sys, time, urllib.request
+import json, re, sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from atualizar_editais import BR, CIDADES, MODALIDADES, VETO, sem_acento
-
-LINK = re.compile(r"https://pncp\.gov\.br/app/editais/(\d{14})/(\d{4})/(\d+)")
-
-
-def ficha(link):
-    cnpj, ano, seq = LINK.fullmatch(link).groups()
-    pedido = urllib.request.Request(f"https://pncp.gov.br/api/consulta/v1/orgaos/{cnpj}/compras/{ano}/{seq}",
-                                    headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
-    for tentativa in range(4):
-        try:
-            with urllib.request.urlopen(pedido, timeout=60) as r:
-                return json.load(r)
-        except (OSError, ValueError):
-            time.sleep(4 * (tentativa + 1))
-    return None
-
+from atualizar_editais import AREAS, BR, CIDADES, DIAS_ENCERRADO, LINK, MODALIDADES, OUTROS, SITUACOES, VETO, ficha, sem_acento
 
 def conferir_abertas(dados, agora, internet=True):
     erros, avisos, vistos = [], [], set()
     consulta = datetime.fromisoformat(dados["consultado"])
-    if consulta < agora - timedelta(days=9):
-        erros.append("a consulta ao PNCP tem mais de 9 dias")
+    if consulta < agora - timedelta(days=4):
+        erros.append("a consulta ao PNCP tem mais de 4 dias")
     for e in dados["editais"]:
         nome, ate = f"{e['titulo']} ({e['cidade']})", datetime.fromisoformat(e["ate"])
         if ate <= consulta:  # o que vence depois da consulta some sozinho da página
@@ -67,6 +52,39 @@ def conferir_abertas(dados, agora, internet=True):
             if VETO.search(sem_acento(" ".join([f["objetoCompra"], f["orgaoEntidade"]["razaoSocial"], f["unidadeOrgao"]["nomeUnidade"],
                                                 f.get("informacaoComplementar") or ""]))):
                 erros.append(f"{nome}: órgão ou assunto proibido")
+    return erros, avisos
+
+
+def conferir_recentes(dados, agora, internet=True):
+    erros, avisos, abertas = [], [], {e["link"] for e in dados["editais"]}
+    lista, consulta = dados.get("encerrados", []), datetime.fromisoformat(dados["consultado"])
+    for e in lista:
+        nome, ate, fim = f"{e['titulo']} ({e['cidade']})", datetime.fromisoformat(e["ate"]), datetime.fromisoformat(e["fim"])
+        if e["situacao"] not in {"Encerrada", *SITUACOES.values()}:
+            erros.append(f"{nome}: situação desconhecida, {e['situacao']}")
+        if e["situacao"] == "Encerrada" and ate > agora:
+            erros.append(f"{nome}: marcada como encerrada, mas o prazo vai até {ate:%d/%m/%Y}")
+        if fim > agora or fim < consulta - timedelta(days=DIAS_ENCERRADO):
+            erros.append(f"{nome}: fora dos {DIAS_ENCERRADO} dias das encerradas há pouco")
+        if e["link"] in abertas:
+            erros.append(f"{nome}: aparece como aberta e como encerrada")
+        if e["cidade"] not in CIDADES.values() or not LINK.fullmatch(e["link"]) or VETO.search(sem_acento(e["titulo"])):
+            erros.append(f"{nome}: cidade, link ou assunto fora da regra")
+    for e in lista + dados["editais"]:
+        if e.get("area") not in {OUTROS, *(a for a, _ in AREAS)}:
+            erros.append(f"{e['titulo']}: ramo desconhecido, {e.get('area')}")
+    if internet:
+        lista = [e for e in lista if LINK.fullmatch(e["link"])]
+        with ThreadPoolExecutor(4) as grupo:
+            fichas = list(grupo.map(lambda e: ficha(e["link"]), lista))
+        for e, f in zip(lista, fichas):
+            nome = f"{e['titulo']} ({e['cidade']})"
+            if f is None:
+                avisos.append(f"{nome}: o PNCP não respondeu, falta conferir na ficha")
+            elif SITUACOES.get(f["situacaoCompraId"], "Encerrada") != e["situacao"]:
+                erros.append(f"{nome}: situação no PNCP é {f['situacaoCompraNome']}")
+            elif f["situacaoCompraId"] == 1 and datetime.fromisoformat(f["dataEncerramentoProposta"]).replace(tzinfo=BR) > agora:
+                erros.append(f"{nome}: marcada como encerrada, mas está aberta no PNCP")
     return erros, avisos
 
 
@@ -105,6 +123,8 @@ def main():
     pasta, agora = Path(resto[0] if resto else "."), datetime.now(BR)
     dados = json.loads((pasta / "editais.json").read_text("utf-8"))
     erros, avisos = conferir_abertas(dados, agora, "--sem-internet" not in sys.argv)
+    mais_erros, mais_avisos = conferir_recentes(dados, agora, "--sem-internet" not in sys.argv)
+    erros, avisos = erros + mais_erros, avisos + mais_avisos
     erros += conferir_encerradas((pasta / "index.html").read_text("utf-8"), agora) + conferir_links(pasta)
     for a in avisos:
         print("AVISO:", a)
