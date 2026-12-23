@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://licitaplus.github.io/sitemap.xml
