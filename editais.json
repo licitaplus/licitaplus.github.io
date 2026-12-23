@@ -1,0 +1,76 @@
+{
+ "consultado": "2026-12-22T23:31-03:00",
+ "semResposta": [],
+ "editais": [
+  {
+   "cidade": "Itaocara",
+   "titulo": "Locação de banheiros químicos",
+   "modalidade": "Pregão eletrônico",
+   "numero": "025",
+   "saude": false,
+   "ate": "2027-01-05T09:00:00-03:00",
+   "valor": null,
+   "link": "https://pncp.gov.br/app/editais/28615557000156/2026/66"
+  },
+  {
+   "cidade": "Itaocara",
+   "titulo": "Serviços de engenharia civil, concernente na ampliação da Unidade Especializada de Saúde (Policlínica Municipal de Itaocara)",
+   "modalidade": "Concorrência eletrônica",
+   "numero": "005",
+   "saude": true,
+   "ate": "2027-01-11T10:00:00-03:00",
+   "valor": 429703.52,
+   "link": "https://pncp.gov.br/app/editais/14999490000196/2026/86"
+  },
+  {
+   "cidade": "Aperibé",
+   "titulo": "Equipamentos, materiais e dispositivos médico-hospitalares",
+   "modalidade": "Pregão eletrônico",
+   "numero": "0015/2026 FMS",
+   "saude": true,
+   "ate": "2027-01-12T08:00:00-03:00",
+   "valor": 103226.5,
+   "link": "https://pncp.gov.br/app/editais/02934539000143/2026/16"
+  },
+  {
+   "cidade": "Aperibé",
+   "titulo": "Peças para ar condicionado",
+   "modalidade": "Pregão eletrônico",
+   "numero": "015/2026 PMA",
+   "saude": false,
+   "ate": "2027-01-13T08:00:00-03:00",
+   "valor": 29391.61,
+   "link": "https://pncp.gov.br/app/editais/36288900000123/2026/21"
+  },
+  {
+   "cidade": "Itaocara",
+   "titulo": "Cestas básicas",
+   "modalidade": "Pregão eletrônico",
+   "numero": "023",
+   "saude": false,
+   "ate": "2027-01-13T10:00:00-03:00",
+   "valor": null,
+   "link": "https://pncp.gov.br/app/editais/14805072000110/2026/13"
+  },
+  {
+   "cidade": "Santo Antônio de Pádua",
+   "titulo": "Equipamentos eletrônicos, eletrodomésticos e acessórios",
+   "modalidade": "Pregão eletrônico",
+   "numero": "6",
+   "saude": false,
+   "ate": "2027-01-13T10:00:00-03:00",
+   "valor": 105661.12,
+   "link": "https://pncp.gov.br/app/editais/29114139000148/2027/3"
+  },
+  {
+   "cidade": "Santo Antônio de Pádua",
+   "titulo": "Serviço funerário",
+   "modalidade": "Pregão eletrônico",
+   "numero": "7",
+   "saude": false,
+   "ate": "2027-01-14T10:00:00-03:00",
+   "valor": 510401.22,
+   "link": "https://pncp.gov.br/app/editais/29114139000148/2027/4"
+  }
+ ]
+}
