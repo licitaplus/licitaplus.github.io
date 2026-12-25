@@ -1,5 +1,5 @@
 {
- "consultado": "2026-12-24T06:57-03:00",
+ "consultado": "2026-12-25T06:54-03:00",
  "semResposta": [],
  "editais": [
   {
@@ -213,48 +213,6 @@
    "link": "https://pncp.gov.br/app/editais/36288900000123/2026/20",
    "situacao": "Encerrada",
    "fim": "2026-12-10T08:00:00-03:00"
-  },
-  {
-   "cidade": "São José de Ubá",
-   "titulo": "Obra de construção de uma creche de educação infantil",
-   "area": "Construção e elétrica",
-   "publicado": "2026-10-29",
-   "modalidade": "Concorrência eletrônica",
-   "numero": "004",
-   "saude": false,
-   "ate": "2026-12-09T10:00:00-03:00",
-   "valor": 4305906.85,
-   "link": "https://pncp.gov.br/app/editais/31428678000101/2026/1",
-   "situacao": "Encerrada",
-   "fim": "2026-12-09T10:00:00-03:00"
-  },
-  {
-   "cidade": "Santo Antônio de Pádua",
-   "titulo": "Colchões e cobertores",
-   "area": "Limpeza, gás e casa",
-   "publicado": "2026-11-25",
-   "modalidade": "Pregão eletrônico",
-   "numero": "5",
-   "saude": false,
-   "ate": "2026-12-09T10:00:00-03:00",
-   "valor": 204586.2,
-   "link": "https://pncp.gov.br/app/editais/29114139000148/2027/2",
-   "situacao": "Encerrada",
-   "fim": "2026-12-09T10:00:00-03:00"
-  },
-  {
-   "cidade": "Aperibé",
-   "titulo": "Fornecimento de refeições, bebidas e sobremesas",
-   "area": "Alimentação",
-   "publicado": "2026-11-26",
-   "modalidade": "Pregão eletrônico",
-   "numero": "013/2026 PMA",
-   "saude": false,
-   "ate": "2026-12-09T08:00:00-03:00",
-   "valor": 78413.2,
-   "link": "https://pncp.gov.br/app/editais/36288900000123/2026/19",
-   "situacao": "Encerrada",
-   "fim": "2026-12-09T08:00:00-03:00"
   }
  ]
 }
