@@ -1,5 +1,5 @@
 {
- "consultado": "2026-12-25T06:54-03:00",
+ "consultado": "2026-12-26T06:46-03:00",
  "semResposta": [],
  "editais": [
   {
@@ -185,34 +185,6 @@
    "link": "https://pncp.gov.br/app/editais/28615557000156/2026/63",
    "situacao": "Encerrada",
    "fim": "2026-12-14T08:00:00-03:00"
-  },
-  {
-   "cidade": "Miracema",
-   "titulo": "Recuperação de pavimentação da Rua Dr. Monteiro",
-   "area": "Construção e elétrica",
-   "publicado": "2026-10-20",
-   "modalidade": "Concorrência eletrônica",
-   "numero": "029",
-   "saude": false,
-   "ate": "2026-12-10T09:00:00-03:00",
-   "valor": 319281.24,
-   "link": "https://pncp.gov.br/app/editais/29114121000146/2026/52",
-   "situacao": "Encerrada",
-   "fim": "2026-12-10T09:00:00-03:00"
-  },
-  {
-   "cidade": "Aperibé",
-   "titulo": "Bens permanentes para modernização do museu casa da cultura de Aperibé",
-   "area": "Equipamentos e eletrônicos",
-   "publicado": "2026-11-27",
-   "modalidade": "Pregão eletrônico",
-   "numero": "014/2026 PMA",
-   "saude": false,
-   "ate": "2026-12-10T08:00:00-03:00",
-   "valor": 19707.7,
-   "link": "https://pncp.gov.br/app/editais/36288900000123/2026/20",
-   "situacao": "Encerrada",
-   "fim": "2026-12-10T08:00:00-03:00"
   }
  ]
 }
