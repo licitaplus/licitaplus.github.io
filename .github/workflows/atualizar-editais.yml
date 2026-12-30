@@ -14,6 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 .github/scripts/atualizar_editais.py editais.json
+      - run: python3 .github/scripts/pagina_regiao.py .
       - name: Conferir tudo de novo (se achar erro, para aqui e nada é publicado)
         run: python3 .github/scripts/verificar_site.py .
       - name: Gravar e publicar
@@ -22,7 +23,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add editais.json
+          git add editais.json licitacoes-da-regiao.html sitemap.xml
           git diff --cached --quiet && exit 0
           git commit -m "Atualiza editais da região"
           git pull --rebase

@@ -5,8 +5,9 @@
    Encerradas há pouco (editais.json): prazo vencido ou situação suspensa, revogada ou anulada, também conferidas na ficha.
 2. Encerradas (index.html): todas com a etiqueta "Encerrada" e com data que já passou.
 3. Páginas: nenhum link interno para arquivo que não existe.
+4. Licitações por cidade (licitacoes-da-regiao.html): os mesmos editais e a mesma data de consulta do editais.json.
 """
-import json, re, sys
+import html, json, re, sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -118,6 +119,14 @@ def conferir_links(pasta):
             if not (pasta / alvo).exists()]
 
 
+def conferir_regiao(pasta, dados):
+    s = (pasta / "licitacoes-da-regiao.html").read_text("utf-8")
+    na_pagina = sorted(re.findall(r'<li data-ate="([^"]+)">.*?href="([^"]+)"', s))
+    if na_pagina != sorted((e["ate"], html.escape(e["link"])) for e in dados["editais"]):
+        return ["licitacoes-da-regiao.html diferente do editais.json: rode pagina_regiao.py"]
+    return []
+
+
 def main():
     resto = [a for a in sys.argv[1:] if a != "--sem-internet"]
     pasta, agora = Path(resto[0] if resto else "."), datetime.now(BR)
@@ -125,7 +134,7 @@ def main():
     erros, avisos = conferir_abertas(dados, agora, "--sem-internet" not in sys.argv)
     mais_erros, mais_avisos = conferir_recentes(dados, agora, "--sem-internet" not in sys.argv)
     erros, avisos = erros + mais_erros, avisos + mais_avisos
-    erros += conferir_encerradas((pasta / "index.html").read_text("utf-8"), agora) + conferir_links(pasta)
+    erros += conferir_encerradas((pasta / "index.html").read_text("utf-8"), agora) + conferir_links(pasta) + conferir_regiao(pasta, dados)
     for a in avisos:
         print("AVISO:", a)
     for e in erros:
