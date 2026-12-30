@@ -1,5 +1,5 @@
 {
- "consultado": "2026-12-29T06:59-03:00",
+ "consultado": "2026-12-30T06:55-03:00",
  "semResposta": [],
  "editais": [
   {
@@ -143,48 +143,6 @@
    "link": "https://pncp.gov.br/app/editais/29114121000146/2026/54",
    "situacao": "Suspensa",
    "fim": "2026-12-17T09:00:00-03:00"
-  },
-  {
-   "cidade": "São José de Ubá",
-   "titulo": "Equipamentos e materiais permanentes para unidade de assistência ambulatorial",
-   "area": "Equipamentos e eletrônicos",
-   "publicado": "2026-11-05",
-   "modalidade": "Pregão eletrônico",
-   "numero": "002",
-   "saude": true,
-   "ate": "2026-12-14T09:00:00-03:00",
-   "valor": 291135.2,
-   "link": "https://pncp.gov.br/app/editais/12598712000133/2026/2",
-   "situacao": "Suspensa",
-   "fim": "2026-12-14T09:00:00-03:00"
-  },
-  {
-   "cidade": "Santo Antônio de Pádua",
-   "titulo": "Mobiliários e equipamentos hospitalares",
-   "area": "Saúde",
-   "publicado": "2026-11-27",
-   "modalidade": "Pregão eletrônico",
-   "numero": "3",
-   "saude": true,
-   "ate": "2026-12-14T08:59:00-03:00",
-   "valor": 406353.55,
-   "link": "https://pncp.gov.br/app/editais/04249257000132/2026/6",
-   "situacao": "Encerrada",
-   "fim": "2026-12-14T08:59:00-03:00"
-  },
-  {
-   "cidade": "Itaocara",
-   "titulo": "Materiais de construção",
-   "area": "Construção e elétrica",
-   "publicado": "2026-11-27",
-   "modalidade": "Pregão eletrônico",
-   "numero": "022",
-   "saude": false,
-   "ate": "2026-12-14T08:00:00-03:00",
-   "valor": null,
-   "link": "https://pncp.gov.br/app/editais/28615557000156/2026/63",
-   "situacao": "Encerrada",
-   "fim": "2026-12-14T08:00:00-03:00"
   }
  ]
 }
