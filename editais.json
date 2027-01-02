@@ -1,5 +1,5 @@
 {
- "consultado": "2027-01-01T06:56-03:00",
+ "consultado": "2027-01-02T06:47-03:00",
  "semResposta": [],
  "editais": [
   {
@@ -129,20 +129,6 @@
    "link": "https://pncp.gov.br/app/editais/14999490000196/2026/82",
    "situacao": "Encerrada",
    "fim": "2026-12-18T09:00:00-03:00"
-  },
-  {
-   "cidade": "Miracema",
-   "titulo": "Serviços de transbordo, transporte e disposição final de resíduos sólidos em aterro sanitário",
-   "area": "Serviços e locações",
-   "publicado": "2026-10-29",
-   "modalidade": "Pregão eletrônico",
-   "numero": "031",
-   "saude": false,
-   "ate": "2026-12-17T09:00:00-03:00",
-   "valor": 2833292.5,
-   "link": "https://pncp.gov.br/app/editais/29114121000146/2026/54",
-   "situacao": "Suspensa",
-   "fim": "2026-12-17T09:00:00-03:00"
   }
  ]
 }
